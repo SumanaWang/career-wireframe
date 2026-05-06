@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Career Guidance Platform — Wireframe</title>
+<style>
+  :root {
+    --bg-primary: #ffffff;
+    --bg-secondary: #f5f4f0;
+    --bg-tertiary: #eeece6;
+    --text-primary: #1a1a18;
+    --text-secondary: #6b6a63;
+    --text-hint: #9c9a92;
+    --border-light: rgba(0,0,0,0.10);
+    --border-mid: rgba(0,0,0,0.18);
+    --border-strong: rgba(0,0,0,0.28);
+    --radius-md: 8px;
+    --radius-lg: 12px;
+    --radius-xl: 16px;
+    --shadow-sm: 0 1px 4px rgba(0,0,0,0.07);
+    --shadow-md: 0 2px 12px rgba(0,0,0,0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-primary: #1e1e1c;
+      --bg-secondary: #272724;
+      --bg-tertiary: #2e2e2b;
+      --text-primary: #e8e6de;
+      --text-secondary: #9c9a92;
+      --text-hint: #6b6a63;
+      --border-light: rgba(255,255,255,0.08);
+      --border-mid: rgba(255,255,255,0.14);
+      --border-strong: rgba(255,255,255,0.22);
+      --shadow-sm: 0 1px 4px rgba(0,0,0,0.3);
+      --shadow-md: 0 2px 12px rgba(0,0,0,0.4);
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans Thai', sans-serif;
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px 48px;
+  }
+
+  /* ── DEVICE FRAME ── */
+  .device-frame {
+    width: 100%;
+    max-width: 420px;
+    background: var(--bg-primary);
+    border-radius: 24px;
+    border: 1px solid var(--border-mid);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+    min-height: 600px;
+  }
+
+  /* ── SCREENS ── */
+  .screen { display: none; }
+  .screen.active { display: block; }
+
+  /* ── NAV ── */
+  .top-nav {
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 16px;
+    border-bottom: 0.5px solid var(--border-light);
+    background: var(--bg-primary);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .back-btn {
+    font-size: 12px; color: #185FA5;
+    cursor: pointer; display: flex; align-items: center; gap: 4px;
+    background: none; border: none; padding: 4px 8px;
+    border-radius: var(--radius-md); transition: background .15s;
+    font-family: inherit;
+  }
+  .back-btn:hover { background: var(--bg-secondary); }
+  .nav-title { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+  .nav-badge {
+    margin-left: auto; font-size: 11px; padding: 2px 8px;
+    border-radius: 20px; font-weight: 500;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--bg-secondary);
+    border-bottom: 0.5px solid var(--border-light);
+    padding: 16px;
+  }
+  .hero-top { display: flex; align-items: flex-start; gap: 12px; }
+  .hero-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: #E6F1FB; color: #185FA5;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 500; flex-shrink: 0;
+  }
+  @media (prefers-color-scheme: dark) {
+    .hero-avatar { background: #0C447C; color: #85B7EB; }
+  }
+  .hero-name { font-size: 15px; font-weight: 500; color: var(--text-primary); }
+  .hero-goal { font-size: 12px; color: var(--text-secondary); margin-top: 2px; }
+  .hero-goal span { color: #185FA5; font-weight: 500; }
+  .overall-bar-wrap {
+    margin-top: 12px;
+    background: var(--bg-primary);
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-md); padding: 10px 12px;
+  }
+  .overall-label { display: flex; justify-content: space-between; margin-bottom: 6px; }
+  .overall-label span { font-size: 12px; color: var(--text-secondary); }
+  .overall-label strong { font-size: 12px; font-weight: 500; color: var(--text-primary); }
+  .bar-track { height: 8px; background: var(--bg-tertiary); border-radius: 99px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 99px; }
+  .bar-meta { font-size: 11px; color: var(--text-secondary); margin-top: 5px; }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 11px; font-weight: 500; color: var(--text-secondary);
+    text-transform: uppercase; letter-spacing: .06em;
+    padding: 12px 16px 6px;
+  }
+
+  /* ── CLUSTER GRID ── */
+  .cluster-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 8px; padding: 0 16px 16px;
+  }
+  .cluster-card {
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    background: var(--bg-primary);
+    padding: 12px; cursor: pointer;
+    transition: border-color .15s, transform .12s, box-shadow .12s;
+    position: relative; overflow: hidden;
+  }
+  .cluster-card:hover {
+    border-color: var(--border-mid);
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+  }
+  .cluster-card:active { transform: scale(0.98); }
+  .cluster-dot { width: 8px; height: 8px; border-radius: 50%; margin-bottom: 8px; }
+  .cluster-name { font-size: 13px; font-weight: 500; color: var(--text-primary); margin-bottom: 3px; }
+  .cluster-meta { font-size: 11px; color: var(--text-secondary); margin-bottom: 8px; }
+  .cluster-bar-track { height: 4px; background: var(--bg-tertiary); border-radius: 99px; overflow: hidden; margin-bottom: 4px; }
+  .cluster-pct { font-size: 11px; font-weight: 500; }
+  .cluster-gap-badge {
+    position: absolute; top: 8px; right: 8px;
+    font-size: 10px; padding: 2px 6px; border-radius: 99px; font-weight: 500;
+  }
+
+  /* ── PRIORITY STRIP ── */
+  .priority-strip {
+    margin: 0 16px 16px;
+    background: var(--bg-secondary);
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg); padding: 10px 12px;
+  }
+  .priority-title { font-size: 12px; font-weight: 500; color: var(--text-primary); margin-bottom: 8px; }
+  .priority-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 0; border-bottom: 0.5px solid var(--border-light);
+    cursor: pointer; transition: opacity .1s;
+  }
+  .priority-item:hover { opacity: .8; }
+  .priority-item:last-child { border-bottom: none; }
+  .priority-rank {
+    width: 18px; height: 18px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 500; flex-shrink: 0;
+  }
+  .priority-skill { font-size: 12px; color: var(--text-primary); flex: 1; }
+  .priority-gap { font-size: 11px; font-weight: 500; }
+
+  /* ── CLUSTER HEADER ── */
+  .cluster-header {
+    padding: 12px 16px;
+    border-bottom: 0.5px solid var(--border-light);
+    background: var(--bg-secondary);
+  }
+  .cluster-header-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .cluster-icon {
+    width: 30px; height: 30px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center; font-size: 15px;
+  }
+  .cluster-header-name { font-size: 15px; font-weight: 500; color: var(--text-primary); }
+  .cluster-header-meta { font-size: 12px; color: var(--text-secondary); }
+  .cluster-header-bar { height: 6px; background: var(--bg-tertiary); border-radius: 99px; overflow: hidden; margin-top: 8px; }
+
+  /* ── PHASE ── */
+  .phase-section { padding: 0 16px; margin-bottom: 8px; }
+  .phase-label-row { display: flex; align-items: center; gap: 8px; padding: 10px 0 6px; }
+  .phase-pill { font-size: 10px; font-weight: 500; padding: 2px 8px; border-radius: 99px; letter-spacing: .04em; }
+  .phase-line { flex: 1; height: 0.5px; background: var(--border-light); }
+  .phase-count { font-size: 11px; color: var(--text-secondary); }
+
+  /* ── SKILL ROW ── */
+  .skill-row {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 10px; border-radius: var(--radius-md);
+    border: 0.5px solid var(--border-light);
+    background: var(--bg-primary);
+    margin-bottom: 6px; cursor: pointer;
+    transition: border-color .15s, background .15s;
+  }
+  .skill-row:hover { border-color: var(--border-mid); background: var(--bg-secondary); }
+  .skill-row:active { transform: scale(0.99); }
+  .skill-row.gap { border-color: #F7C1C1; background: #FCEBEB; }
+  .skill-row.gap .skill-name { color: #A32D2D; }
+  @media (prefers-color-scheme: dark) {
+    .skill-row.gap { border-color: #791F1F; background: #2a1515; }
+    .skill-row.gap .skill-name { color: #F09595; }
+  }
+  .skill-status {
+    width: 18px; height: 18px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 10px; flex-shrink: 0;
+  }
+  .skill-info { flex: 1; min-width: 0; }
+  .skill-name { font-size: 13px; font-weight: 500; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .skill-sub { font-size: 11px; color: var(--text-secondary); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .skill-pct { font-size: 12px; font-weight: 500; white-space: nowrap; }
+  .skill-cta {
+    font-size: 10px; padding: 3px 8px; border-radius: 99px;
+    font-weight: 500; border: 0.5px solid; cursor: pointer; white-space: nowrap;
+    background: transparent; font-family: inherit;
+  }
+
+  /* ── SKILL DETAIL ── */
+  .skill-hero {
+    padding: 14px 16px;
+    border-bottom: 0.5px solid var(--border-light);
+    background: var(--bg-secondary);
+  }
+  .skill-hero-top { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+  .skill-hero-badge { font-size: 11px; padding: 2px 8px; border-radius: 99px; font-weight: 500; }
+  .skill-hero-name { font-size: 16px; font-weight: 500; color: var(--text-primary); margin-bottom: 4px; }
+  .skill-hero-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+  .skill-hero-stat { display: flex; gap: 8px; margin-top: 12px; }
+  .stat-box {
+    background: var(--bg-primary); border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-md); padding: 8px 10px; text-align: center; flex: 1;
+  }
+  .stat-val { font-size: 18px; font-weight: 500; }
+  .stat-lbl { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+
+  /* ── COURSES ── */
+  .course-card {
+    margin: 0 16px 8px;
+    border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    background: var(--bg-primary);
+    padding: 12px; cursor: pointer;
+    transition: border-color .15s;
+  }
+  .course-card:hover { border-color: var(--border-mid); }
+  .course-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+  .course-name { font-size: 13px; font-weight: 500; color: var(--text-primary); }
+  .course-status { font-size: 10px; padding: 2px 6px; border-radius: 99px; font-weight: 500; flex-shrink: 0; }
+  .course-meta { font-size: 11px; color: var(--text-secondary); margin-bottom: 8px; }
+  .course-bar { height: 5px; background: var(--bg-tertiary); border-radius: 99px; overflow: hidden; margin-bottom: 4px; }
+  .course-pct { font-size: 11px; font-weight: 500; }
+
+  /* ── GAP SCREEN ── */
+  .tab-bar { display: flex; gap: 4px; padding: 12px 16px 8px; }
+  .tab-btn {
+    font-size: 11px; padding: 4px 12px; border-radius: 99px;
+    border: 0.5px solid var(--border-mid);
+    background: transparent; cursor: pointer;
+    color: var(--text-secondary); transition: all .15s; font-family: inherit;
+  }
+  .tab-btn.active {
+    background: var(--text-primary); color: var(--bg-primary); border-color: transparent;
+  }
+  .gap-section { padding: 0 16px 12px; }
+  .gap-intro { font-size: 12px; color: var(--text-secondary); margin-bottom: 10px; }
+  .gap-bars { display: flex; flex-direction: column; gap: 7px; }
+  .gap-bar-row { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+  .gap-bar-row:hover .gap-bar-label { color: var(--text-primary); }
+  .gap-bar-label { font-size: 11px; color: var(--text-secondary); width: 90px; text-align: right; flex-shrink: 0; line-height: 1.3; }
+  .gap-bar-track { flex: 1; height: 14px; background: var(--bg-tertiary); border-radius: 99px; overflow: hidden; position: relative; }
+  .gap-bar-fill { height: 100%; border-radius: 99px; position: relative; transition: width .4s; }
+  .gap-bar-val { font-size: 10px; font-weight: 500; width: 28px; text-align: right; flex-shrink: 0; }
+  .gap-need { font-size: 10px; width: 44px; flex-shrink: 0; font-weight: 500; }
+  .radar-wrap { text-align: center; padding: 8px 0; }
+  canvas { display: block; margin: 0 auto; max-width: 100%; }
+
+  /* ── BOTTOM CTA ── */
+  .bottom-cta { padding: 12px 16px 20px; }
+  .cta-btn {
+    width: 100%; padding: 11px; border-radius: var(--radius-lg);
+    font-size: 13px; font-weight: 500; cursor: pointer; border: none;
+    transition: opacity .15s; font-family: inherit; color: #fff;
+  }
+  .cta-btn:hover { opacity: .88; }
+  .cta-btn:active { opacity: .72; }
+
+  /* ── HEADER BAR (app title) ── */
+  .app-header {
+    width: 100%; max-width: 420px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 4px 14px;
+  }
+  .app-title { font-size: 13px; font-weight: 500; color: var(--text-secondary); }
+  .app-subtitle { font-size: 11px; color: var(--text-hint); }
+</style>
+</head>
+<body>
+
+<div class="app-header">
+  <div>
+    <div class="app-title">Career Guidance Platform</div>
+    <div class="app-subtitle">Interactive Wireframe — UX/UI Demo</div>
+  </div>
+</div>
+
+<div class="device-frame">
+
+  <!-- ═══════════════ DASHBOARD ═══════════════ -->
+  <div id="screen-dashboard" class="screen active">
+    <div class="top-nav">
+      <span class="nav-title">Career Path</span>
+      <span class="nav-badge" style="background:#EAF3DE;color:#3B6D11;">67% Ready</span>
+      <button class="back-btn" onclick="showSkillGap()" style="margin-left:4px;color:#854F0B;background:#FAEEDA;border-radius:99px;">
+        ⚡ Skill Gap
+      </button>
+    </div>
+
+    <div class="hero">
+      <div class="hero-top">
+        <div class="hero-avatar">PN</div>
+        <div>
+          <div class="hero-name">ปณต นาควิลัย</div>
+          <div class="hero-goal">เป้าหมาย: <span>UX/Product Designer</span></div>
+          <div class="hero-goal" style="margin-top:2px">ปี 3 คณะวิศวกรรมศาสตร์</div>
+        </div>
+      </div>
+      <div class="overall-bar-wrap">
+        <div class="overall-label">
+          <span>ความพร้อมโดยรวม</span>
+          <strong>67 / 100</strong>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill" style="width:67%;background:linear-gradient(90deg,#1D9E75,#378ADD)"></div>
+        </div>
+        <div class="bar-meta">เรียนจบแล้ว 14 ทักษะ · กำลังเรียน 6 · ยังไม่เริ่ม 4</div>
+      </div>
+    </div>
+
+    <div class="section-label">6 Skill Clusters</div>
+    <div class="cluster-grid" id="cluster-grid"></div>
+
+    <div class="section-label">ควรพัฒนาก่อน</div>
+    <div class="priority-strip" id="priority-strip"></div>
+  </div>
+
+  <!-- ═══════════════ CLUSTER DETAIL ═══════════════ -->
+  <div id="screen-cluster" class="screen">
+    <div class="top-nav">
+      <button class="back-btn" onclick="goBack('dashboard')">
+        ← หน้าหลัก
+      </button>
+      <span class="nav-title" id="cluster-nav-title">—</span>
+    </div>
+    <div id="cluster-detail-content"></div>
+  </div>
+
+  <!-- ═══════════════ SKILL DETAIL ═══════════════ -->
+  <div id="screen-skill" class="screen">
+    <div class="top-nav">
+      <button class="back-btn" id="skill-back-btn">← <span id="skill-back-label">Cluster</span></button>
+      <span class="nav-title" id="skill-nav-title">—</span>
+    </div>
+    <div id="skill-detail-content"></div>
+  </div>
+
+  <!-- ═══════════════ SKILL GAP ═══════════════ -->
+  <div id="screen-gap" class="screen">
+    <div class="top-nav">
+      <button class="back-btn" onclick="goBack('dashboard')">← หน้าหลัก</button>
+      <span class="nav-title">Skill Gap Analysis</span>
+    </div>
+    <div id="gap-content"></div>
+  </div>
+
+</div><!-- /device-frame -->
+
+<script>
+/* ─── DATA ─── */
+const CLUSTERS = [
+  {
+    id:'design', name:'Design Thinking', icon:'🎨',
+    color:'#1D9E75', colorBg:'#E1F5EE', colorText:'#0F6E56',
+    colorBgDark:'#04342C', colorTextDark:'#5DCAA5',
+    pct:82, skills:24,
+    skills_list:[
+      {name:'User Research', phase:'basic', status:'done', pct:100, desc:'การเก็บข้อมูลและความต้องการจากผู้ใช้',
+        courses:[{name:'UX Research Fundamentals',status:'done',pct:100,hrs:6},{name:'Interview Techniques',status:'done',pct:100,hrs:3}]},
+      {name:'Personas & Journey Map', phase:'basic', status:'done', pct:100, desc:'สร้างตัวแทนผู้ใช้และแผนประสบการณ์',
+        courses:[{name:'Creating User Personas',status:'done',pct:100,hrs:4}]},
+      {name:'Problem Framing', phase:'basic', status:'progress', pct:60, desc:'การนิยามปัญหาให้ชัดเจนก่อน ideate',
+        courses:[{name:'How Might We Statements',status:'progress',pct:60,hrs:5}]},
+      {name:'Ideation Methods', phase:'intermediate', status:'progress', pct:45, desc:'เทคนิคสร้างไอเดียอย่างมีโครงสร้าง',
+        courses:[{name:'Brainstorming Workshop',status:'progress',pct:45,hrs:8}]},
+      {name:'Design Sprint', phase:'advanced', status:'none', pct:0, desc:'กระบวนการแก้ปัญหาใน 5 วัน',
+        courses:[{name:'Google Design Sprint',status:'none',pct:0,hrs:10},{name:'Facilitation Skills',status:'none',pct:0,hrs:6}]},
+    ]
+  },
+  {
+    id:'ui', name:'UI & Visual Design', icon:'✦',
+    color:'#378ADD', colorBg:'#E6F1FB', colorText:'#185FA5',
+    colorBgDark:'#042C53', colorTextDark:'#85B7EB',
+    pct:75, skills:18,
+    skills_list:[
+      {name:'Typography & Color', phase:'basic', status:'done', pct:100, desc:'หลักการใช้ font และระบบสี',
+        courses:[{name:'Type Theory',status:'done',pct:100,hrs:4}]},
+      {name:'Layout & Grid', phase:'basic', status:'done', pct:100, desc:'การจัด layout อย่างเป็นระบบ',
+        courses:[{name:'Grid Systems',status:'done',pct:100,hrs:5}]},
+      {name:'Component Design', phase:'intermediate', status:'progress', pct:70, desc:'ออกแบบ UI component ที่ reusable',
+        courses:[{name:'Atomic Design',status:'progress',pct:70,hrs:8}]},
+      {name:'Design Systems', phase:'advanced', status:'progress', pct:30, desc:'สร้างระบบ design ที่ scale ได้',
+        courses:[{name:'Building Design Systems',status:'progress',pct:30,hrs:12}]},
+      {name:'Motion Design', phase:'advanced', status:'none', pct:0, desc:'animation ที่ช่วย UX',
+        courses:[{name:'Micro-interactions',status:'none',pct:0,hrs:8}]},
+    ]
+  },
+  {
+    id:'proto', name:'Prototyping', icon:'◈',
+    color:'#7F77DD', colorBg:'#EEEDFE', colorText:'#534AB7',
+    colorBgDark:'#26215C', colorTextDark:'#AFA9EC',
+    pct:55, skills:12,
+    skills_list:[
+      {name:'Wireframing', phase:'basic', status:'done', pct:100, desc:'สเก็ตช์ layout คร่าว ๆ',
+        courses:[{name:'Lo-fi Wireframing',status:'done',pct:100,hrs:4}]},
+      {name:'Figma Prototyping', phase:'intermediate', status:'progress', pct:65, desc:'สร้าง prototype แบบ interactive',
+        courses:[{name:'Figma Advanced',status:'progress',pct:65,hrs:10}]},
+      {name:'Usability Testing', phase:'intermediate', status:'none', pct:0, desc:'ทดสอบ prototype กับผู้ใช้จริง',
+        courses:[{name:'Testing Methods',status:'none',pct:0,hrs:8},{name:'Think-aloud Protocol',status:'none',pct:0,hrs:4}]},
+      {name:'Hi-fi Prototyping', phase:'advanced', status:'none', pct:0, desc:'prototype ที่ใกล้เคียงผลิตภัณฑ์จริง',
+        courses:[{name:'Advanced Interactions',status:'none',pct:0,hrs:12}]},
+    ]
+  },
+  {
+    id:'research', name:'Product Research', icon:'◎',
+    color:'#BA7517', colorBg:'#FAEEDA', colorText:'#854F0B',
+    colorBgDark:'#412402', colorTextDark:'#EF9F27',
+    pct:40, skills:16,
+    skills_list:[
+      {name:'Competitive Analysis', phase:'basic', status:'done', pct:100, desc:'วิเคราะห์คู่แข่งและตลาด',
+        courses:[{name:'Market Analysis',status:'done',pct:100,hrs:4}]},
+      {name:'Quantitative Research', phase:'intermediate', status:'progress', pct:35, desc:'เก็บข้อมูลเชิงตัวเลข',
+        courses:[{name:'Survey Design',status:'progress',pct:35,hrs:7},{name:'Analytics Basics',status:'none',pct:0,hrs:6}]},
+      {name:'A/B Testing', phase:'intermediate', status:'none', pct:0, desc:'ทดสอบ variant เพื่อตัดสินใจ',
+        courses:[{name:'Experiment Design',status:'none',pct:0,hrs:8}]},
+      {name:'Data-driven Design', phase:'advanced', status:'none', pct:0, desc:'ตัดสินใจ design ด้วยข้อมูล',
+        courses:[{name:'Product Analytics',status:'none',pct:0,hrs:10}]},
+    ]
+  },
+  {
+    id:'product', name:'Product Management', icon:'⬡',
+    color:'#D85A30', colorBg:'#FAECE7', colorText:'#993C1D',
+    colorBgDark:'#4A1B0C', colorTextDark:'#F0997B',
+    pct:30, skills:14,
+    skills_list:[
+      {name:'Roadmap Planning', phase:'basic', status:'progress', pct:50, desc:'วางแผน feature ตาม priority',
+        courses:[{name:'Product Roadmaps',status:'progress',pct:50,hrs:6}]},
+      {name:'OKR & Metrics', phase:'intermediate', status:'none', pct:0, desc:'กำหนดเป้าหมายและวัดผล',
+        courses:[{name:'Setting OKRs',status:'none',pct:0,hrs:5},{name:'Product Metrics',status:'none',pct:0,hrs:6}]},
+      {name:'Stakeholder Mgmt', phase:'intermediate', status:'none', pct:0, desc:'จัดการกับ stakeholder หลายฝ่าย',
+        courses:[{name:'Communication for PMs',status:'none',pct:0,hrs:7}]},
+    ]
+  },
+  {
+    id:'collab', name:'Collaboration', icon:'◇',
+    color:'#5F5E5A', colorBg:'#F1EFE8', colorText:'#444441',
+    colorBgDark:'#2C2C2A', colorTextDark:'#B4B2A9',
+    pct:88, skills:10,
+    skills_list:[
+      {name:'Presentation Skills', phase:'basic', status:'done', pct:100, desc:'นำเสนองาน design ได้ชัดเจน',
+        courses:[{name:'Storytelling for Designers',status:'done',pct:100,hrs:5}]},
+      {name:'Design Critique', phase:'intermediate', status:'done', pct:100, desc:'วิจารณ์และรับ feedback สร้างสรรค์',
+        courses:[{name:'Giving & Receiving Feedback',status:'done',pct:100,hrs:3}]},
+      {name:'Cross-functional Collab', phase:'advanced', status:'progress', pct:70, desc:'ทำงานร่วมกับ dev และ PM',
+        courses:[{name:'Working with Engineers',status:'progress',pct:70,hrs:4}]},
+    ]
+  }
+];
+
+const PRIORITY = [
+  {rank:1,skill:'Usability Testing',cluster:'Prototyping',gap:'ขาดมาก',gapColor:'#A32D2D',gapBg:'#FCEBEB',clusterId:'proto'},
+  {rank:2,skill:'Design Sprint',cluster:'Design Thinking',gap:'ขาดปานกลาง',gapColor:'#854F0B',gapBg:'#FAEEDA',clusterId:'design'},
+  {rank:3,skill:'A/B Testing',cluster:'Product Research',gap:'ขาดปานกลาง',gapColor:'#854F0B',gapBg:'#FAEEDA',clusterId:'research'},
+  {rank:4,skill:'OKR & Metrics',cluster:'Product Mgmt',gap:'ขาดมาก',gapColor:'#A32D2D',gapBg:'#FCEBEB',clusterId:'product'},
+];
+
+/* ─── HELPERS ─── */
+const isDark = () => window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+function gapInfo(pct) {
+  if (pct >= 75) return {label:'พร้อม', bg:'#EAF3DE', txt:'#3B6D11'};
+  if (pct >= 50) return {label:'ขาดบ้าง', bg:'#FAEEDA', txt:'#854F0B'};
+  return {label:'ขาดมาก', bg:'#FCEBEB', txt:'#A32D2D'};
+}
+function statusInfo(s) {
+  if (s==='done')     return {icon:'✔', bg:'#EAF3DE', txt:'#3B6D11', barColor:'#1D9E75', label:'เรียนจบแล้ว'};
+  if (s==='progress') return {icon:'⏳', bg:'#FAEEDA', txt:'#854F0B', barColor:'#BA7517', label:'กำลังเรียน'};
+  return {icon:'✕', bg:'#FCEBEB', txt:'#A32D2D', barColor:'#B4B2A9', label:'ยังไม่เริ่ม'};
+}
+function phaseInfo(p) {
+  if (p==='basic')        return {label:'Basic', bg:'#EAF3DE', txt:'#3B6D11'};
+  if (p==='intermediate') return {label:'Intermediate', bg:'#E6F1FB', txt:'#185FA5'};
+  return {label:'Advanced', bg:'#EEEDFE', txt:'#534AB7'};
+}
+
+/* ─── RENDER DASHBOARD ─── */
+function renderDashboard() {
+  // Clusters
+  document.getElementById('cluster-grid').innerHTML = CLUSTERS.map(c => {
+    const g = gapInfo(c.pct);
+    return `<div class="cluster-card" onclick="showCluster('${c.id}')">
+      <div class="cluster-gap-badge" style="background:${g.bg};color:${g.txt}">${g.label}</div>
+      <div class="cluster-dot" style="background:${c.color}"></div>
+      <div class="cluster-name">${c.name}</div>
+      <div class="cluster-meta">${c.skills} ทักษะ</div>
+      <div class="cluster-bar-track">
+        <div class="bar-fill" style="width:${c.pct}%;background:${c.color}"></div>
+      </div>
+      <div class="cluster-pct" style="color:${c.color}">${c.pct}%</div>
+    </div>`;
+  }).join('');
+
+  // Priority
+  document.getElementById('priority-strip').innerHTML =
+    `<div class="priority-title">🎯 ลำดับความสำคัญในการพัฒนา</div>` +
+    PRIORITY.map(p => `
+    <div class="priority-item" onclick="showCluster('${p.clusterId}')">
+      <div class="priority-rank" style="background:${p.gapBg};color:${p.gapColor}">${p.rank}</div>
+      <div class="priority-skill">${p.skill} <span style="color:#9c9a92;font-size:10px">· ${p.cluster}</span></div>
+      <div class="priority-gap" style="color:${p.gapColor}">${p.gap}</div>
+    </div>`).join('');
+}
+
+/* ─── RENDER CLUSTER ─── */
+function showCluster(id) {
+  const c = CLUSTERS.find(x=>x.id===id);
+  document.getElementById('cluster-nav-title').textContent = c.name;
+
+  const phases = {basic:[], intermediate:[], advanced:[]};
+  c.skills_list.forEach(s => phases[s.phase].push(s));
+
+  let html = `
+  <div class="cluster-header">
+    <div class="cluster-header-top">
+      <div class="cluster-icon" style="background:${c.colorBg}">${c.icon}</div>
+      <div>
+        <div class="cluster-header-name">${c.name}</div>
+        <div class="cluster-header-meta">${c.skills_list.length} ทักษะ · ความพร้อม ${c.pct}%</div>
+      </div>
+    </div>
+    <div class="cluster-header-bar">
+      <div class="bar-fill" style="width:${c.pct}%;background:${c.color}"></div>
+    </div>
+  </div>`;
+
+  ['basic','intermediate','advanced'].forEach(phase => {
+    const list = phases[phase];
+    if (!list.length) return;
+    const ph = phaseInfo(phase);
+    const done = list.filter(s=>s.status==='done').length;
+    html += `<div class="phase-section">
+      <div class="phase-label-row">
+        <span class="phase-pill" style="background:${ph.bg};color:${ph.txt}">${ph.label}</span>
+        <div class="phase-line"></div>
+        <span class="phase-count">${done}/${list.length}</span>
+      </div>`;
+
+    list.forEach(s => {
+      const si = statusInfo(s.status);
+      const isGap = s.status==='none';
+      let cta = '';
+      if (s.status==='none')     cta = `<button class="skill-cta" style="color:#185FA5;border-color:#B5D4F4;background:#E6F1FB">เริ่ม →</button>`;
+      else if (s.status==='progress') cta = `<button class="skill-cta" style="color:#854F0B;border-color:#FAC775;background:#FAEEDA">ต่อ →</button>`;
+
+      html += `<div class="skill-row${isGap?' gap':''}" onclick="showSkill('${c.id}','${s.name}')">
+        <div class="skill-status" style="background:${si.bg};color:${si.txt}">${si.icon}</div>
+        <div class="skill-info">
+          <div class="skill-name">${s.name}</div>
+          <div class="skill-sub">${s.desc}</div>
+        </div>
+        <div class="skill-pct" style="color:${si.barColor}">${s.pct}%</div>
+        ${cta}
+      </div>`;
+    });
+    html += `</div>`;
+  });
+
+  document.getElementById('cluster-detail-content').innerHTML = html;
+  showScreen('cluster');
+}
+
+/* ─── RENDER SKILL DETAIL ─── */
+function showSkill(clusterId, skillName) {
+  const c = CLUSTERS.find(x=>x.id===clusterId);
+  const s = c.skills_list.find(x=>x.name===skillName);
+  const si = statusInfo(s.status);
+  const ph = phaseInfo(s.phase);
+
+  document.getElementById('skill-nav-title').textContent = s.name;
+  document.getElementById('skill-back-label').textContent = c.name;
+  document.getElementById('skill-back-btn').onclick = () => showCluster(clusterId);
+
+  const totalHrs = s.courses.reduce((a,b)=>a+b.hrs,0);
+  const doneHrs  = s.courses.filter(x=>x.status==='done').reduce((a,b)=>a+b.hrs,0);
+
+  let html = `
+  <div class="skill-hero">
+    <div class="skill-hero-top">
+      <span class="skill-hero-badge" style="background:${ph.bg};color:${ph.txt}">${ph.label}</span>
+      <span class="skill-hero-badge" style="background:${si.bg};color:${si.txt}">${si.label}</span>
+    </div>
+    <div class="skill-hero-name">${s.name}</div>
+    <div class="skill-hero-desc">${s.desc} — ทักษะนี้เป็นส่วนหนึ่งของ "${c.name}"</div>
+    <div class="skill-hero-stat">
+      <div class="stat-box"><div class="stat-val" style="color:${c.color}">${s.pct}%</div><div class="stat-lbl">ความก้าวหน้า</div></div>
+      <div class="stat-box"><div class="stat-val">${s.courses.length}</div><div class="stat-lbl">คอร์ส</div></div>
+      <div class="stat-box"><div class="stat-val">${doneHrs}/${totalHrs}</div><div class="stat-lbl">ชม.</div></div>
+    </div>
+  </div>
+  <div class="section-label" style="padding-top:12px">รายการคอร์ส</div>`;
+
+  s.courses.forEach(course => {
+    const cs = statusInfo(course.status);
+    html += `<div class="course-card">
+      <div class="course-top">
+        <div class="course-name">${course.name}</div>
+        <span class="course-status" style="background:${cs.bg};color:${cs.txt}">${cs.label}</span>
+      </div>
+      <div class="course-meta">${course.hrs} ชั่วโมง</div>
+      <div class="course-bar"><div class="bar-fill" style="width:${course.pct}%;background:${cs.barColor}"></div></div>
+      <div class="course-pct" style="color:${cs.barColor}">${course.pct}%</div>
+    </div>`;
+  });
+
+  if (s.status !== 'done') {
+    const btnColor = s.status==='none' ? '#378ADD' : '#BA7517';
+    const btnLabel = s.status==='none' ? 'เริ่มเรียนทักษะนี้เลย' : 'เรียนต่อจากที่ค้างไว้';
+    html += `<div class="bottom-cta"><button class="cta-btn" style="background:${btnColor}">${btnLabel}</button></div>`;
+  }
+
+  document.getElementById('skill-detail-content').innerHTML = html;
+  showScreen('skill');
+}
+
+/* ─── RENDER SKILL GAP ─── */
+function showSkillGap() {
+  let html = `
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="switchTab(this,'bars')">แผนภูมิ Gap</button>
+    <button class="tab-btn" onclick="switchTab(this,'radar')">Radar Chart</button>
+  </div>
+  <div id="gap-bars-view" class="gap-section">
+    <div class="gap-intro">แถบสี = ความพร้อมปัจจุบัน · เส้นขาว = เป้าหมาย (85%) · กดแถบเพื่อดู cluster</div>
+    <div class="gap-bars">`;
+
+  CLUSTERS.forEach(c => {
+    const gap = Math.max(0, 85 - c.pct);
+    const gapTxt = gap===0 ? '#3B6D11' : gap<=25 ? '#854F0B' : '#A32D2D';
+    const gapLabel = gap===0 ? 'พร้อม' : gap<=25 ? `ขาด ${gap}%` : `ขาด ${gap}%`;
+    const shortName = c.name.length > 13 ? c.name.slice(0,12)+'…' : c.name;
+    html += `<div class="gap-bar-row" onclick="showCluster('${c.id}')">
+      <div class="gap-bar-label">${shortName}</div>
+      <div class="gap-bar-track">
+        <div class="gap-bar-fill" style="width:${c.pct}%;background:${c.color}">
+          <div style="position:absolute;left:${(85/c.pct*100).toFixed(1)}%;top:0;width:2px;height:100%;background:rgba(255,255,255,0.85)"></div>
+        </div>
+      </div>
+      <div class="gap-bar-val" style="color:${c.color}">${c.pct}%</div>
+      <div class="gap-need" style="color:${gapTxt}">${gapLabel}</div>
+    </div>`;
+  });
+
+  html += `</div></div>
+  <div id="gap-radar-view" class="gap-section" style="display:none">
+    <div class="radar-wrap"><canvas id="radar-canvas" width="340" height="300"></canvas></div>
+  </div>
+  <div class="section-label">ต้องพัฒนาด่วน</div>
+  <div class="priority-strip" style="margin:0 16px 20px">
+    <div class="priority-title">⚡ Gap มากกว่า 40%</div>`;
+
+  PRIORITY.slice(0,2).forEach(p => {
+    html += `<div class="priority-item" onclick="showCluster('${p.clusterId}')">
+      <div class="priority-rank" style="background:${p.gapBg};color:${p.gapColor}">${p.rank}</div>
+      <div class="priority-skill">${p.skill} <span style="color:#9c9a92;font-size:10px">· ${p.cluster}</span></div>
+      <div class="priority-gap" style="color:${p.gapColor}">${p.gap} →</div>
+    </div>`;
+  });
+
+  html += `</div>`;
+  document.getElementById('gap-content').innerHTML = html;
+  showScreen('gap');
+  setTimeout(drawRadar, 80);
+}
+
+function switchTab(btn, view) {
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('gap-bars-view').style.display = view==='bars' ? 'block' : 'none';
+  document.getElementById('gap-radar-view').style.display = view==='radar' ? 'block' : 'none';
+  if (view==='radar') drawRadar();
+}
+
+function drawRadar() {
+  const canvas = document.getElementById('radar-canvas');
+  if (!canvas) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  const cx = W/2, cy = H/2 - 10, r = Math.min(W,H)*0.36;
+  const n = CLUSTERS.length;
+  const dark = isDark();
+  const gridC = dark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.08)';
+  const textC = dark ? '#9c9a92' : '#6b6a63';
+  ctx.clearRect(0,0,W,H);
+  const ang = i => (Math.PI*2*i/n) - Math.PI/2;
+
+  [0.25,0.5,0.75,1.0].forEach(ring => {
+    ctx.beginPath();
+    for(let i=0;i<n;i++){
+      const x=cx+Math.cos(ang(i))*r*ring, y=cy+Math.sin(ang(i))*r*ring;
+      i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+    }
+    ctx.closePath(); ctx.strokeStyle=gridC; ctx.lineWidth=0.5; ctx.stroke();
+  });
+  for(let i=0;i<n;i++){
+    ctx.beginPath(); ctx.moveTo(cx,cy);
+    ctx.lineTo(cx+Math.cos(ang(i))*r, cy+Math.sin(ang(i))*r);
+    ctx.strokeStyle=gridC; ctx.lineWidth=0.5; ctx.stroke();
+  }
+  // Required 85%
+  ctx.beginPath();
+  for(let i=0;i<n;i++){
+    const x=cx+Math.cos(ang(i))*r*0.85, y=cy+Math.sin(ang(i))*r*0.85;
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  }
+  ctx.closePath();
+  ctx.strokeStyle=dark?'rgba(239,159,39,0.55)':'rgba(186,117,23,0.55)';
+  ctx.lineWidth=1.5; ctx.setLineDash([4,3]); ctx.stroke(); ctx.setLineDash([]);
+
+  // Actual
+  ctx.beginPath();
+  CLUSTERS.forEach((c,i)=>{
+    const x=cx+Math.cos(ang(i))*r*(c.pct/100), y=cy+Math.sin(ang(i))*r*(c.pct/100);
+    i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+  });
+  ctx.closePath();
+  ctx.fillStyle='rgba(29,158,117,0.18)'; ctx.fill();
+  ctx.strokeStyle='#1D9E75'; ctx.lineWidth=2; ctx.stroke();
+
+  CLUSTERS.forEach((c,i)=>{
+    const x=cx+Math.cos(ang(i))*r*(c.pct/100), y=cy+Math.sin(ang(i))*r*(c.pct/100);
+    ctx.beginPath(); ctx.arc(x,y,4,0,Math.PI*2);
+    ctx.fillStyle=c.color; ctx.fill();
+  });
+
+  ctx.font='11px -apple-system,sans-serif'; ctx.textAlign='center'; ctx.fillStyle=textC;
+  CLUSTERS.forEach((c,i)=>{
+    const dist=r+22;
+    const x=cx+Math.cos(ang(i))*dist, y=cy+Math.sin(ang(i))*dist;
+    const lbl = c.name.split(' ')[0];
+    ctx.fillText(lbl, x, y+4);
+  });
+
+  // Legend
+  ctx.font='10px sans-serif'; ctx.textAlign='left';
+  ctx.strokeStyle='#1D9E75'; ctx.lineWidth=2; ctx.setLineDash([]);
+  ctx.beginPath(); ctx.moveTo(20,H-14); ctx.lineTo(40,H-14); ctx.stroke();
+  ctx.fillStyle='#1D9E75'; ctx.fillText('ความพร้อมปัจจุบัน',44,H-10);
+  ctx.strokeStyle=dark?'rgba(239,159,39,0.6)':'rgba(186,117,23,0.6)';
+  ctx.setLineDash([4,3]); ctx.beginPath(); ctx.moveTo(W/2-10,H-14); ctx.lineTo(W/2+10,H-14); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle=dark?'rgba(239,159,39,0.8)':'#854F0B';
+  ctx.fillText('เป้าหมาย 85%',W/2+14,H-10);
+}
+
+/* ─── NAV ─── */
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('screen-'+name).classList.add('active');
+  window.scrollTo(0,0);
+}
+function goBack(name) { showScreen(name); }
+
+/* ─── INIT ─── */
+renderDashboard();
+</script>
+</body>
+</html>
